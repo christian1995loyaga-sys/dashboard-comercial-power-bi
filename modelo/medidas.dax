@@ -1,0 +1,96 @@
+// Medidas DAX (tabla Medidas) y columna calculada de proyecto_final.pbix
+
+Total Pedidos =
+DISTINCTCOUNT(FACT_HECHOS[ID_HECHOS])
+
+Costo Total =
+SUM(FACT_HECHOS[cost])
+
+Costo promedio pedido =
+DIVIDE([Costo Total], [Total Pedidos], 0)
+
+Dias promedio envio =
+AVERAGE(FACT_HECHOS[DAYS_TO_SHIP])
+
+Descuento Promedio % =
+AVERAGE(FACT_HECHOS[discount])
+
+% Entregas Rapidas =
+DIVIDE(
+    CALCULATE(
+        [Total Pedidos],
+        DIM_ENVIO[ship_mode] IN {"Same Day", "First Class"}
+    ),
+    [Total Pedidos],
+    0
+)
+
+% Pedidos Descuento Alto =
+DIVIDE(
+    CALCULATE(
+        [Total Pedidos],
+        DIM_ENVIO[DISCOUNT_LEVEL] = "High"
+    ),
+    [Total Pedidos],
+    0
+)
+
+Variacion Pedidos MoM % =
+VAR PedidosMesActual = [Total Pedidos]
+VAR PedidosMesAnterior = 
+    CALCULATE(
+        [Total Pedidos],
+        DATEADD(DIM_CALENDARIO[Fecha], -1, MONTH)
+    )
+RETURN
+DIVIDE(
+    PedidosMesActual - PedidosMesAnterior,
+    PedidosMesAnterior,
+    0
+)
+
+Pedidos Segmento Lider =
+VAR SegmentoTop = 
+    TOPN(
+        1,
+        VALUES(DIM_CLIENTE[Segmento]),
+        [Total Pedidos],
+        DESC
+    )
+RETURN
+CALCULATE(
+    [Total Pedidos],
+    KEEPFILTERS(SegmentoTop)
+)
+
+Total Subcategorias Activas =
+CALCULATE (
+    DISTINCTCOUNT ( DIM_PRODUCTO[sub_category] ),
+    FACT_HECHOS
+)
+
+Ventas Totales =
+SUM ( FACT_HECHOS[sales] )
+
+Ganancia Total =
+SUM ( FACT_HECHOS[profit] )
+
+Margen Ganancia =
+DIVIDE ( [Ganancia Total], [Ventas Totales], 0 )
+
+% Pedidos Rentables =
+DIVIDE (
+    CALCULATE ( [Total Pedidos], FACT_HECHOS[profit] > 0 ),
+    [Total Pedidos],
+    0
+)
+
+// Columna calculada en FACT_HECHOS
+Tramo Descuento =
+SWITCH(
+    TRUE(),
+    'FACT_HECHOS'[discount] = 0, "Sin Descuento (0%)",
+    'FACT_HECHOS'[discount] <= 0.20, "Bajo (hasta 20%)",
+    'FACT_HECHOS'[discount] <= 0.50, "Medio (21% - 50%)",
+    "Alto (> 50%)"
+)
