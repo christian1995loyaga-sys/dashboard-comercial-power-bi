@@ -87,7 +87,7 @@ DIVIDE (
 )
 ```
 
-Código completo: [medidas DAX](modelo/medidas.dax) y [consultas de Power Query](modelo/power_query.m).
+Código completo: [medidas DAX](modelo/medidas.dax) y [consultas de Power Query](modelo/power_query.pq).
 
 ## Cómo abrirlo
 
