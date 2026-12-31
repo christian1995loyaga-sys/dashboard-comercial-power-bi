@@ -6,6 +6,25 @@ Proyecto final del curso de Power BI. Analiza 10,000 pedidos de una empresa fict
 2. ¿Qué tan rápido se entregan los pedidos?
 3. ¿Dónde se gana y dónde se pierde dinero?
 
+## Vista del dashboard
+
+### General
+Pedidos, costo, evolución mensual y los principales productos, clientes y ciudades por ventas.
+
+![Página General](img/general.jpg)
+
+### Desempeño
+Entregas rápidas, días de envío por región, modalidades y pedidos por nivel de descuento.
+
+![Página Desempeño](img/desempeno.jpg)
+
+### Rentabilidad
+Ventas, ganancia y margen por segmento, categoría, subcategoría y nivel de descuento.
+
+![Página Rentabilidad](img/rentabilidad.jpg)
+
+Las tres páginas comparten los filtros de segmento, año y mes, y tienen botones de navegación.
+
 ## Hallazgo principal: los descuentos desde 30% destruyen la ganancia
 
 | Descuento | Pedidos | Ventas (USD) | Ganancia (USD) | Margen |
@@ -27,25 +46,6 @@ Los 853 pedidos con pérdida tienen un descuento de 30% o más. **Recomendación
 | USD 9,998,410 | USD 7,677,551 | USD 2,320,859 | 23.2% | 91.5% | 20.4% |
 
 "Entregas rápidas" son los pedidos enviados por Same Day o First Class. Las cifras cubren todos los datos, sin filtros.
-
-## Páginas del reporte
-
-### General
-Pedidos, costo, evolución mensual y los principales productos, clientes y ciudades por ventas.
-
-![Página General](img/general.jpg)
-
-### Desempeño
-Entregas rápidas, días de envío por región, modalidades y pedidos por nivel de descuento.
-
-![Página Desempeño](img/desempeno.jpg)
-
-### Rentabilidad
-Ventas, ganancia y margen por segmento, categoría, subcategoría y nivel de descuento.
-
-![Página Rentabilidad](img/rentabilidad.jpg)
-
-Las tres páginas comparten los filtros de segmento, año y mes, y tienen botones de navegación.
 
 ## Modelo de datos
 
